@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #faf8f5;
+  --color-surface: #f0ebe1;
+  --color-dark: #14171f;
+  --color-ink: #161b26;
+  --color-terracotta: #c84b31;
+  --color-terracotta-dark: #a63a23;
+  --color-teal: #1e6f78;
+  --color-ochre: #d99b26;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #faf8f5;
+    color: #161b26;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slow cinematic pan-zoom for hero cinema stills fallback */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heroProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: heroProgress 8s linear forwards;
+}
+
+/* Sandstone editorial tint for CartoDB Positron Leaflet tiles */
+.gujarat-map-tiles .leaflet-tile-pane {
+  filter: sepia(0.22) saturate(0.88) hue-rotate(-8deg) brightness(0.99) contrast(0.96);
+}
+
+/* Animated dashed route polyline */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.route-polyline-animated {
+  animation: dashFlow 2.4s linear infinite;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #f0ebe1;
+}
+
+.gujarat-editorial-popup .leaflet-popup-content-wrapper {
+  background: #faf8f5;
+  color: #161b26;
+  border-radius: 6px;
+  border: 1px solid rgba(22, 27, 38, 0.12);
+  box-shadow: 0 10px 28px rgba(20, 23, 31, 0.14);
+  padding: 2px;
+}
+
+.gujarat-editorial-popup .leaflet-popup-tip {
+  background: #faf8f5;
+}
+
+.gujarat-editorial-popup .leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+/* Minimal scrollbar for horizontal strips and route timeline */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-hero-progress,
+  .route-polyline-animated {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

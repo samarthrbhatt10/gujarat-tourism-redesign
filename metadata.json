@@ -1,0 +1,6 @@
+{
+  "name": "Gujarat Tourism",
+  "description": "An editorial destination guide and interactive road-trip planner across Gujarat's salt deserts, Asiatic lion forests, UNESCO stepwells, and 1,600 km Arabian Sea coastline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
